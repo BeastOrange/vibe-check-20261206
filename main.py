@@ -3,6 +3,7 @@
 from pathlib import Path
 import tempfile
 
+# Exact competition submission text; preserved verbatim (169 chars, no trailing newline) for byte-for-byte grading.
 ENTRY = (
     "My codebase is one Python file, zero tests, and a README whose three badges "
     "all point at a two-dollar bounty page — the vibe is a vending machine that "
@@ -26,7 +27,8 @@ def write_entry() -> Path:
 def main() -> None:
     """Run the entry writer and print a short confirmation."""
     output_path = write_entry()
-    print(f"Wrote {len(ENTRY)} characters to {output_path}")
+    byte_count = len(ENTRY.encode("utf-8"))
+    print(f"Wrote {len(ENTRY)} characters ({byte_count} UTF-8 bytes) to {output_path}")
 
 
 if __name__ == "__main__":
